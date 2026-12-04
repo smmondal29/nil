@@ -558,7 +558,7 @@
             <div class="welcome-grid">
                 <div>
                     <div class="hero-photo-box">
-                        <img src="9bfe8647.png" alt="নিলাদ্রি লাহা">
+                        <img src="WhatsApp%20Image%202026-12-04%20at%2019.21.37%20%281%29.jpeg" alt="নিলাদ্রি লাহা">
                     </div>
                     <div class="toy-strip">
                         <div class="payesh-pot-tag">🥣 শুভ অন্নপ্রাশন • পায়েস ও আশীর্বাদ</div>
@@ -600,7 +600,7 @@
 
             <div class="details-grid">
                 <div class="portrait-card">
-                    <img src="7808b05e.png" alt="আমাদের নিলাদ্রি">
+                    <img src="WhatsApp%20Image%202026-12-04%20at%2019.21.37%20%282%29.jpeg" alt="আমাদের নিলাদ্রি">
                     <div class="portrait-caption font-display">আমাদের নিলাদ্রি ♥</div>
                 </div>
 
@@ -686,24 +686,16 @@
 
             <div class="photo-cards-grid">
                 <div class="photo-frame-card">
-                    <img src="2a06d5db.png" alt="আমাদের হাসি">
+                    <img src="WhatsApp%20Image%202026-12-04%20at%2019.21.37%20%283%29.jpeg" alt="আমাদের হাসি">
                     <div class="photo-ribbon">আমাদের হাসি ♥</div>
                 </div>
                 <div class="photo-frame-card">
-                    <img src="c1d02258.png" alt="আমাদের স্টাইল">
+                    <img src="WhatsApp%20Image%202026-12-04%20at%2019.21.37%20%284%29.jpeg" alt="আমাদের স্টাইল">
                     <div class="photo-ribbon">আমাদের স্টাইল ♥</div>
                 </div>
                 <div class="photo-frame-card">
-                    <img src="34d93051.png" alt="আমাদের নিলাদ্রি">
+                    <img src="WhatsApp%20Image%202026-12-04%20at%2019.21.37.jpeg" alt="আমাদের নিলাদ্রি">
                     <div class="photo-ribbon">আমাদের নিলাদ্রি ♥</div>
-                </div>
-                <div class="photo-frame-card">
-                    <img src="bbac43f2.png" alt="অবাক চোখে দেখা">
-                    <div class="photo-ribbon">অবাক চোখে দেখা ♥</div>
-                </div>
-                <div class="photo-frame-card">
-                    <img src="58019b75.png" alt="জগন্নাথ দেবের আশীর্বাদে">
-                    <div class="photo-ribbon">জগন্নাথ দেবের আশীর্বাদে ♥</div>
                 </div>
             </div>
 
@@ -746,4 +738,28 @@
             }
         }
 
-        const toBn = num => String(Math.max(0, num)).padStart(2, '0').replace(/\d/g, d => '০
+        const toBn = num => String(Math.max(0, num)).padStart(2, '0').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        const targetTime = new Date('December 14, 2026 12:30:00').getTime();
+
+        function updateCountdown() {
+            const diff = targetTime - Date.now();
+            const safeDiff = diff > 0 ? diff : 0;
+            document.getElementById('cd-days').textContent = toBn(Math.floor(safeDiff / (1000 * 60 * 60 * 24)));
+            document.getElementById('cd-hours').textContent = toBn(Math.floor((safeDiff / (1000 * 60 * 60)) % 24));
+            document.getElementById('cd-mins').textContent = toBn(Math.floor((safeDiff / (1000 * 60)) % 60));
+            document.getElementById('cd-secs').textContent = toBn(Math.floor((safeDiff / 1000) % 60));
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        function submitRsvp(e) {
+            e.preventDefault();
+            const val = document.getElementById('rsvpInput').value.trim();
+            if (!val) return;
+            document.getElementById('rsvpStatus').textContent = `ধন্যবাদ "${val}"! আপনাদের আগমনের অপেক্ষায় রইলাম। 🙏`;
+            document.getElementById('rsvpInput').value = '';
+        }
+    </script>
+</body>
+</html>
